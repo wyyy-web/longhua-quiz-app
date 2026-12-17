@@ -1,0 +1,15 @@
+services:
+  longhua-quiz:
+    build: .
+    image: longhua-quiz-app-longhua-quiz:latest
+    container_name: longhua-quiz-2026
+    restart: unless-stopped
+    ports:
+      # 宿主机端口:容器端口（如 8088 被占用可改为 8099:8000 等）
+      - "8088:8000"
+    environment:
+      - TZ=Asia/Shanghai
+      - STORAGE_DIR=/app/storage
+    volumes:
+      # SQLite 刷题记录和错题本持久化在宿主机，重建容器不丢数据
+      - ./storage:/app/storage

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2026 深圳龙华网格员 · 两天突击刷题库</title>
+  <link rel="stylesheet" href="/static/app.css?v=2.9" />
+</head>
+<body>
+  <!-- Polished Fullscreen Whitelist Login Screen -->
+  <div id="auth-modal" class="auth-screen hidden">
+    <div class="auth-bg-orb orb-1"></div>
+    <div class="auth-bg-orb orb-2"></div>
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-logo">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            <path d="M9 10l2 2 4-4"></path>
+          </svg>
+        </div>
+        <div class="auth-badge-row">
+          <span class="auth-tag">2026 深圳龙华网格员</span>
+          <span class="auth-tag auth-tag-soft">内部授权版</span>
+        </div>
+        <h1>登录你的专属刷题空间</h1>
+        <p class="auth-subtitle">本系统已关闭公开注册，<strong>仅限授权账号登录</strong>，数据独立隔离</p>
+      </div>
+
+      <div class="auth-form">
+        <div class="field-group">
+          <label for="auth-username">登录账号</label>
+          <div class="input-wrap">
+            <span class="input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <input id="auth-username" name="lh_quiz_nick" type="text" placeholder="请输入授权账号" autocomplete="off" spellcheck="false" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="auth-password">登录密码</label>
+          <div class="input-wrap">
+            <span class="input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <input id="auth-password" name="lh_quiz_pass" type="password" placeholder="请输入密码" autocomplete="new-password" />
+            <button type="button" id="toggle-pwd-btn" class="pwd-eye-btn" onclick="togglePasswordVisibility()" title="显示/隐藏密码">👁️</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="auth-error" class="auth-error hidden"></div>
+
+      <button id="auth-submit" class="auth-submit-btn">
+        <span>进入我的专属题库</span>
+        <span class="arrow">→</span>
+      </button>
+
+      <div class="auth-features">
+        <div class="auth-feat"><span>✓</span> 独立错题本</div>
+        <div class="auth-feat"><span>✓</span> 手机电脑同步</div>
+        <div class="auth-feat"><span>✓</span> 378高频+28案例</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="switchTab('home')">
+        <span class="brand-badge">2026龙华</span>
+        <span class="brand-title">网格员两天突击刷题库</span>
+      </div>
+      <nav class="desktop-nav">
+        <button class="nav-btn active" data-tab="home">总览</button>
+        <button class="nav-btn" data-tab="practice">刷题/背题</button>
+        <button class="nav-btn" data-tab="mistakes">错题总结 <span id="nav-mistake-badge" class="badge hidden">0</span></button>
+        <button class="nav-btn" data-tab="subjectives">主观/案例</button>
+        <button class="nav-btn" data-tab="mock">模拟考</button>
+        <button class="nav-btn" data-tab="past">真题</button>
+        <button class="nav-btn" data-tab="cheatsheet">速记手册</button>
+      </nav>
+      <div class="topbar-actions">
+        <button id="user-pill" class="user-pill hidden" onclick="handleLogout()" title="点击退出或切换账号">👤 <span id="user-pill-name"></span> · 切换</button>
+        <button id="theme-toggle" class="icon-btn" title="切换深色/浅色护眼模式">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- TAB 1: HOME DASHBOARD -->
+    <section id="tab-home" class="tab-view active">
+      <div class="hero-card">
+        <div class="hero-top">
+          <div>
+            <h1>两天上岸 · 高频突击面板</h1>
+            <p class="muted">综合 2026 深圳龙华最新考情、新修订法条与精选真题，手机/电脑自动云同步</p>
+          </div>
+          <div class="hero-pills">
+            <span class="pill pill-red">2026新法已同步</span>
+            <span class="pill pill-blue">SQLite多端同步</span>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box clickable" onclick="switchTab('practice')">
+            <div class="stat-val" id="stat-done">0 / 0</div>
+            <div class="stat-label">客观题已刷 →</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val accent-green" id="stat-acc">0%</div>
+            <div class="stat-label">当前正确率</div>
+          </div>
+          <div class="stat-box clickable" onclick="switchTab('mistakes')">
+            <div class="stat-val accent-red" id="stat-mistakes">0</div>
+            <div class="stat-label">待消灭错题 →</div>
+          </div>
+          <div class="stat-box clickable" onclick="switchTab('subjectives')">
+            <div class="stat-val accent-purple" id="stat-sub">0 / 0</div>
+            <div class="stat-label">主观卡已背 →</div>
+          </div>
+        </div>
+        <div class="quick-actions">
+          <button class="btn btn-danger" onclick="quickStartModule('2026新法与深圳实务必刷', 'practice')">🔥 必刷：2026新法与深圳实务</button>
+          <button class="btn btn-primary" onclick="quickStartMistakes('practice')">🎯 专攻错题本</button>
+          <button class="btn btn-outline" onclick="quickStartModule('ALL', 'recite')">📖 全库背题模式</button>
+          <button class="btn btn-outline" onclick="switchTab('mock')">⏱️ 计时全真模拟</button>
+          <button class="btn btn-outline" onclick="switchTab('cheatsheet')">⚡ 考前速记与新法红黑表</button>
+        </div>
+      </div>
+
+      <div class="my-sets-grid">
+        <div class="my-set-card clickable-card" onclick="quickStartScope('done', 'practice')">
+          <div class="my-set-head">
+            <span class="my-set-title">✅ 已刷过的题</span>
+            <span class="card-chevron">›</span>
+          </div>
+          <div class="my-set-foot">
+            <strong id="set-done-count" class="my-set-num">0 题</strong>
+            <span class="muted small">点击回顾</span>
+          </div>
+        </div>
+        <div class="my-set-card my-set-fav clickable-card" onclick="quickStartScope('favorites', 'practice')">
+          <div class="my-set-head">
+            <span class="my-set-title">⭐ 我的收藏</span>
+            <span class="card-chevron">›</span>
+          </div>
+          <div class="my-set-foot">
+            <strong id="set-fav-count" class="my-set-num accent-gold">0 题</strong>
+            <span class="muted small">点击查看</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>分板块高频题库</h2>
+        <span class="muted small">点击板块直接进入，内可切换刷题/背题</span>
+      </div>
+      <div id="module-cards" class="module-grid"></div>
+
+      <div class="footer-tools">
+        <button class="btn btn-ghost small" onclick="confirmReset('mistakes')">清空错题标记</button>
+        <button class="btn btn-ghost small danger-text" onclick="confirmReset('all')">重置全部刷题进度</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: PRACTICE / RECITE -->
+    <section id="tab-practice" class="tab-view">
+      <div class="toolbar-card">
+        <div class="practice-top-row">
+          <div class="mode-switch" style="margin-bottom:0;">
+            <button id="mode-practice-btn" class="mode-pill active" onclick="setStudyMode('practice')">✏️ 刷题模式</button>
+            <button id="mode-recite-btn" class="mode-pill" onclick="setStudyMode('recite')">📖 背题模式</button>
+          </div>
+          <button id="scope-mistake-pill" class="chip-btn active hidden" onclick="clearMistakeScope()">🎯 仅错题 · 点此切回全部 ✕</button>
+        </div>
+        <div class="filter-row" style="margin-top:10px;">
+          <select id="filter-module" style="flex:1;min-width:0;" onchange="loadPracticeList()">
+            <option value="ALL">全部板块</option>
+          </select>
+          <label class="checkbox-inline" style="flex-shrink:0;">
+            <input type="checkbox" id="filter-shuffle" onchange="loadPracticeList()" /> 乱序
+          </label>
+        </div>
+      </div>
+
+      <div id="practice-empty" class="empty-box hidden">
+        <p>当前筛选条件下没有题目 🎉</p>
+        <button class="btn btn-primary" onclick="resetFilters()">查看全部题目</button>
+      </div>
+
+      <div id="practice-stage" class="question-card hidden">
+        <div class="q-meta">
+          <div class="q-tags">
+            <span id="q-index-badge" class="tag tag-dark">1 / 100</span>
+            <span id="q-type-tag" class="tag tag-blue">单选</span>
+            <span id="q-star-tag" class="tag tag-gold">★★★ 必背</span>
+            <span id="q-module-tag" class="tag tag-gray">板块</span>
+          </div>
+          <div class="q-mini-actions">
+            <button id="btn-fav" class="chip-btn" onclick="toggleFavorite()">☆ 收藏</button>
+            <button id="btn-mistake-toggle" class="chip-btn hidden" onclick="removeCurrentMistake()">✓ 已掌握移出错题</button>
+          </div>
+        </div>
+
+        <div id="q-source" class="q-source muted small"></div>
+        <div id="q-stem" class="q-stem"></div>
+        <div id="q-options" class="options-list"></div>
+
+        <div id="multi-submit-bar" class="hidden">
+          <button id="btn-submit-multi" class="btn btn-primary btn-block" onclick="submitMultiAnswer()">确认提交多选答案</button>
+        </div>
+
+        <div id="q-feedback" class="feedback-box hidden">
+          <div id="q-feedback-banner" class="feedback-banner"></div>
+          <div class="feedback-ans">
+            <strong>正确答案：</strong><span id="q-correct-ans"></span>
+            <span id="q-streak-note" class="muted small"></span>
+          </div>
+          <div class="feedback-expl">
+            <strong>考点解析：</strong><span id="q-explanation"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Bottom Control Bar -->
+      <div id="practice-nav-bar" class="sticky-nav hidden">
+        <button class="btn btn-outline" onclick="prevQuestion()">← 上一题</button>
+        <button class="btn btn-ghost" onclick="openSheetModal()">📋 题卡 <span id="sheet-progress">1/1</span></button>
+        <button class="btn btn-primary" onclick="nextQuestion()">下一题 →</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: MISTAKES & WEAKNESS SUMMARY -->
+    <section id="tab-mistakes" class="tab-view">
+      <div class="card">
+        <div class="section-header">
+          <h2>🎯 智能错题库 & 薄弱项总结</h2>
+          <div class="btn-group">
+            <button class="btn btn-danger" onclick="quickStartMistakes('practice')">重刷全部错题</button>
+            <button class="btn btn-outline" onclick="quickStartMistakes('recite')">背题模式过错题</button>
+            <button class="btn btn-ghost" onclick="exportMistakes()">⬇️ 导出错题Markdown</button>
+          </div>
+        </div>
+        <div id="mistake-advice" class="advice-list"></div>
+        <div id="mistake-bars" class="weak-bars"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-header">
+          <h3>错题明细（按高频出错排序）</h3>
+          <span class="muted small">答对 2 次自动移出错题本，也可手动标记掌握</span>
+        </div>
+        <div id="mistake-list" class="mistake-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SUBJECTIVE & CASE CARDS -->
+    <section id="tab-subjectives" class="tab-view">
+      <div class="toolbar-card">
+        <div class="section-header" style="margin-bottom:8px;">
+          <h2>✍️ 经典简答 / 案例分析 / 基层公文速背卡</h2>
+          <span class="muted small">建议按“定性 → 依据 → 处置步骤 → 回访长效”默想后再展开核对</span>
+        </div>
+        <div class="filter-row">
+          <select id="sub-filter-mod" onchange="renderSubjectives()">
+            <option value="ALL">全部分类</option>
+            <option value="2026新法热点案例与公文">🔥 2026新法热点案例与公文</option>
+            <option value="案例分析与应急处置">案例分析与应急处置</option>
+            <option value="高频简答与实务背诵">高频简答与实务背诵</option>
+          </select>
+          <select id="sub-filter-status" onchange="renderSubjectives()">
+            <option value="ALL">全部掌握状态</option>
+            <option value="unmastered">仅看未掌握</option>
+            <option value="mastered">仅看已掌握</option>
+          </select>
+        </div>
+      </div>
+      <div id="subjective-list" class="subjective-list"></div>
+    </section>
+
+    <!-- TAB 5: MOCK EXAM -->
+    <section id="tab-mock" class="tab-view">
+      <div id="mock-lobby" class="card">
+        <h2>⏱️ 考前全真限时模拟</h2>
+        <p class="muted">龙华网格员笔试合格线为 <strong>60分</strong>，时间紧、题量大。模拟考交卷后自动判分，错题自动收入你的错题本。</p>
+        <div class="mock-modes">
+          <div class="mock-option-card">
+            <h3>🔥 智能加权全真模拟（50题）</h3>
+            <p class="muted small">按 2026 最新考情权重随机抽取：30单选 + 10多选 + 10判断，限时 60 分钟（为真实90分钟笔试预留30分钟写主观题）。</p>
+            <button class="btn btn-primary btn-block" onclick="startMockExam('smart')">开始 50 题全真模拟</button>
+          </div>
+          <div class="mock-option-card">
+            <h3>📄 2026 龙华预测模拟卷（35题）</h3>
+            <p class="muted small">固定高命中预测卷（含单选、多选、判断），限时 45 分钟，适合考前最后一天检验核心考点。</p>
+            <button class="btn btn-outline btn-block" onclick="startMockExam('preset')">开始预测模拟卷</button>
+          </div>
+        </div>
+        <div class="section-header" style="margin-top:20px;">
+          <h3>历史模拟成绩</h3>
+        </div>
+        <div id="mock-history-list"></div>
+      </div>
+
+      <div id="mock-running" class="hidden">
+        <div class="mock-topbar card">
+          <div>
+            <strong id="mock-title">模拟考</strong>
+            <span id="mock-counter" class="muted small" style="margin-left:8px;">已答 0/50</span>
+          </div>
+          <div class="mock-timer-box">
+            <span id="mock-timer" class="timer-pill">60:00</span>
+            <button class="btn btn-danger btn-sm" onclick="submitMockExam()">交卷判分</button>
+          </div>
+        </div>
+        <div id="mock-question-area" class="question-card"></div>
+        <div class="sticky-nav">
+          <button class="btn btn-outline" onclick="mockPrev()">← 上一题</button>
+          <button class="btn btn-ghost" onclick="toggleMockSheet()">📋 答题卡</button>
+          <button class="btn btn-primary" onclick="mockNext()">下一题 →</button>
+        </div>
+        <div id="mock-sheet-box" class="card hidden" style="margin-top:12px;">
+          <h4>点击题号快速跳转（蓝色=已答）</h4>
+          <div id="mock-sheet-grid" class="sheet-grid"></div>
+        </div>
+      </div>
+
+      <div id="mock-result" class="card hidden">
+        <div id="mock-score-header" class="score-hero"></div>
+        <div class="btn-group" style="margin:14px 0;">
+          <button class="btn btn-primary" onclick="closeMockResult()">返回模拟大厅</button>
+          <button class="btn btn-danger" onclick="quickStartMistakes('practice')">去刷刚入库的错题</button>
+        </div>
+        <div id="mock-result-details" class="mistake-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: PAST EXAMS (STANDALONE, NOT COUNTED IN HOME TOTAL) -->
+    <section id="tab-past" class="tab-view">
+      <div id="past-lobby">
+        <div id="past-paper-list" class="past-grid"></div>
+      </div>
+
+      <div id="past-runner" class="hidden">
+        <div class="toolbar-card">
+          <div class="past-runner-head">
+            <button class="btn btn-ghost btn-sm" onclick="closePastRunner()">← 返回真题卷列表</button>
+            <strong id="past-paper-title" class="past-runner-title"></strong>
+          </div>
+          <div class="filter-row" style="margin-top:10px;justify-content:space-between;">
+            <div class="mode-switch" style="margin-bottom:0;">
+              <button id="past-mode-practice" class="mode-pill active" onclick="setPastMode('practice')">✏️ 刷题模式</button>
+              <button id="past-mode-recite" class="mode-pill" onclick="setPastMode('recite')">📖 背题模式</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <label class="checkbox-inline">
+                <input type="checkbox" id="past-only-wrong" onchange="applyPastFilter()" /> 仅看本卷错题
+              </label>
+              <button class="chip-btn" onclick="resetActivePastExam()">🔄 重置本卷</button>
+            </div>
+          </div>
+          <div id="past-paper-notice" class="muted small" style="margin-top:8px;"></div>
+        </div>
+
+        <div id="past-empty" class="empty-box hidden">
+          <p>本筛选下没有题目 🎉</p>
+          <button class="btn btn-primary btn-sm" onclick="document.getElementById('past-only-wrong').checked=false;applyPastFilter();">查看本卷全部题目</button>
+        </div>
+
+        <div id="past-stage" class="question-card hidden">
+          <div class="q-meta">
+            <div class="q-tags">
+              <span id="past-index-badge" class="tag tag-dark">1 / 30</span>
+              <span id="past-type-tag" class="tag tag-blue">单选题</span>
+              <span id="past-section-tag" class="tag tag-gray">一、单项选择题</span>
+            </div>
+          </div>
+          <div id="past-stem" class="q-stem"></div>
+          <div id="past-options" class="options-list"></div>
+          <div id="past-multi-bar" class="hidden">
+            <button class="btn btn-primary btn-block" onclick="submitPastMulti()">确认提交多选答案</button>
+          </div>
+          <div id="past-feedback" class="feedback-box hidden">
+            <div id="past-feedback-banner" class="feedback-banner"></div>
+            <div class="feedback-ans"><strong>正确答案：</strong><span id="past-correct-ans"></span></div>
+            <div class="feedback-expl"><strong>解析：</strong><span id="past-explanation"></span></div>
+          </div>
+        </div>
+
+        <div id="past-nav-bar" class="sticky-nav hidden">
+          <button class="btn btn-outline" onclick="pastPrev()">← 上一题</button>
+          <button class="btn btn-ghost" onclick="togglePastSheet()">📋 本卷题卡 <span id="past-sheet-prog">1/30</span></button>
+          <button class="btn btn-primary" onclick="pastNext()">下一题 →</button>
+        </div>
+
+        <div id="past-sheet-box" class="card hidden" style="margin-top:12px;">
+          <h4 style="margin:0 0 10px;">本卷答题卡（绿=对 / 红=错 / 蓝=当前）</h4>
+          <div id="past-sheet-grid" class="sheet-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: CHEATSHEET -->
+    <section id="tab-cheatsheet" class="tab-view">
+      <div id="cheatsheet-content"></div>
+    </section>
+  </main>
+
+  <!-- Question Grid Drawer Modal -->
+  <div id="sheet-modal" class="modal hidden" onclick="if(event.target===this) closeSheetModal()">
+    <div class="modal-card modal-wide">
+      <div class="section-header">
+        <h3>📋 题目导航卡</h3>
+        <button class="icon-btn" onclick="closeSheetModal()">✕</button>
+      </div>
+      <div class="sheet-legend small muted">
+        <span><i class="dot dot-ok"></i>答对</span>
+        <span><i class="dot dot-err"></i>答错</span>
+        <span><i class="dot dot-cur"></i>当前</span>
+        <span><i class="dot"></i>未做</span>
+      </div>
+      <div id="practice-sheet-grid" class="sheet-grid"></div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation (4 clean tabs: 总览 · 模拟 · 真题 · 速记) -->
+  <nav class="mobile-nav">
+    <button class="mnav-btn active" data-tab="home"><span>🏠</span><small>总览</small></button>
+    <button class="mnav-btn" data-tab="mock"><span>⏱️</span><small>模拟</small></button>
+    <button class="mnav-btn" data-tab="past"><span>📜</span><small>真题</small></button>
+    <button class="mnav-btn" data-tab="cheatsheet"><span>⚡</span><small>速记</small></button>
+  </nav>
+
+  <script src="/static/app.js?v=2.9"></script>
+</body>
+</html>
